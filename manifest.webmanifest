@@ -1,0 +1,17 @@
+{
+  "name": "Bilişim Eğitimi",
+  "short_name": "Bilişim",
+  "description": "21 ünite, 40 soruluk test, sözlük ve ek rehberlerle ücretsiz etkileşimli bilişim eğitimi.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F6FA",
+  "theme_color": "#16335B",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%2316335B'/%3E%3Cpath d='M54 66h84M54 96h60M54 126h42' stroke='%23FFFFFF' stroke-width='15' stroke-linecap='round'/%3E%3Ccircle cx='132' cy='126' r='18' fill='%23F2A640'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
