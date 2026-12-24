@@ -167,6 +167,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden]:not([hidden="until-found"]) { display: none !important; }
 
 html {
   scroll-padding-top: 112px;
