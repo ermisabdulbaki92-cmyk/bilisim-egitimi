@@ -1,12 +1,13 @@
 # Bilişim Eğitimi — Etkileşimli Web Uygulaması
 
-21 ünite, kopyalanabilir kod blokları, 40 soruluk test, flashcard destekli 66 terimli sözlük, 16 ek rehber ve tarayıcı tabanlı ilerleme takibinden oluşan ücretsiz, kurulumsuz statik web sitesi.
+27 ünite, 7 etkileşimli simülasyon, kopyalanabilir kod blokları, 60 soruluk test, flashcard destekli 97 terimli sözlük, 18 ek rehber ve tarayıcı tabanlı ilerleme takibinden oluşan ücretsiz, kurulumsuz statik web sitesi.
 
 ## Dosya Yapısı
 
 - `index.html` — Ana HTML sayfası, SEO / Open Graph paylaşım etiketleri, SVG favicon
 - `styles.css` — Açık/koyu tema destekli modern tasarım sistemi ve yazdırma (PDF) stilleri
-- `data.js` — Tüm üniteler, test soruları, sözlük ve ekler verisi
+- `data.js` — Tüm üniteler (1–27), test soruları (1–60), sözlük (97 terim) ve ekler verisi
+- `simulations.js` — 7 etkileşimli simülasyon (Donanım, Linux Terminal, Ağ/DNS, Siber Güvenlik, Algoritma, Canlı SQL, HTML/CSS/JS Editörü)
 - `app.js` — Etkileşimli özellikler (arama, yol seçici, test modları, flashcard, notlar, favoriler, yedekleme)
 - `manifest.webmanifest` — Mobil ana ekrana ekleme (PWA) manifesti
 - `.nojekyll` & `robots.txt` — GitHub Pages ve arama motoru uyumluluğu

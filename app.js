@@ -12,11 +12,11 @@
   const PATHS = [
     { id: 'baslangic', label: 'Sıfırdan Başlayan', units: [1, 2, 3, 4, 5, 6], note: 'Önce temel üniteleri oku. Sonra ofis araçlarına geç.' },
     { id: 'ofis', label: 'Ofis / Staj', units: [5, 6, 7, 8, 21], note: 'Excel ve Outlook günlük işin büyük kısmını oluşturur.' },
-    { id: 'yazilim', label: 'Yazılımcı', units: [9, 10, 11, 12, 13, 18], note: "Algoritmayla başla, Python'a geç. Sürüm kontrolünü (Git) erken öğren." },
-    { id: 'veri', label: 'Veri Analisti', units: [6, 9, 10, 12, 14], note: "Excel'i ve veritabanı dilini (SQL) sağlam öğren. Veriyi Python ile işle." },
-    { id: 'sistem', label: 'BT Destek / Sistem', units: [1, 2, 3, 4, 17, 21], note: 'Donanım ve sistem temelini sağlam tut. Bulut ve destek süreçlerine de bak.' },
-    { id: 'ai', label: 'Yapay Zekâ', units: [9, 10, 14, 15, 16], note: 'Önce Python ve veri analizi. Sonra yapay zekâ ve makine öğrenmesi.' },
-    { id: 'siber', label: 'Siber Güvenlik', units: [1, 2, 3, 4, 9, 10, 13, 17], note: 'Ağ ve sistem temelini iyi kur. Denemeleri yalnızca kendi cihazında ya da izinli ortamda yap.' }
+    { id: 'yazilim', label: 'Yazılımcı', units: [9, 10, 11, 12, 13, 18, 23, 25, 26, 27], note: "Algoritmayla başla, Python, REST API, veri yapıları ve modern web ile derinleş." },
+    { id: 'veri', label: 'Veri Analisti', units: [6, 9, 10, 12, 14, 25], note: "Excel'i ve veritabanı dilini (SQL) sağlam öğren. Veriyi ileri Python ile işle." },
+    { id: 'sistem', label: 'BT Destek / DevOps', units: [1, 2, 3, 4, 17, 20, 21, 22], note: 'Donanım ve sistem temelini sağlam tut. Docker, Kubernetes ve buluta ilerle.' },
+    { id: 'ai', label: 'Yapay Zekâ', units: [9, 10, 14, 15, 16, 25, 26], note: 'Önce Python ve veri analizi. Sonra yapay zekâ, makine öğrenmesi ve algoritmalar.' },
+    { id: 'siber', label: 'Siber Güvenlik', units: [1, 2, 3, 4, 9, 10, 13, 17, 24], note: 'Ağ, sistem ve kriptografi temelini iyi kur. Denemeleri yalnızca izinli ortamda yap.' }
   ];
 
   const UNITS = D.units;
@@ -229,10 +229,13 @@
     if (/^<!DOCTYPE html>/i.test(c)) return 'HTML / CSS / JS';
     if (/public class |System\.out\.println/.test(c)) return 'Java';
     if (/using System;|Console\.WriteLine/.test(c)) return 'C#';
+    if (/from sklearn|import pandas|import hashlib|import sqlite3|import json|from pathlib|from collections|import requests|def\s+\w+\(|input\(/.test(c)) return 'Python';
     if (/CREATE TABLE|SELECT\s+|INSERT INTO/i.test(c)) return 'SQL';
-    if (/^git\s+|mkdir\s+proje-ornek/m.test(c)) return 'Git / Terminal';
-    if (/from sklearn|import pandas|def\s+\w+\(|input\(/.test(c)) return 'Python';
     if (/^FROM python:/m.test(c) || /# hesap\.py/.test(c)) return 'Python & Docker';
+    if (/^FROM\s+[\w.:-]+/m.test(c) || /docker-compose\.yml/i.test(c)) return 'Dockerfile / Compose';
+    if (/curl\s+-/m.test(c)) return 'curl & Python';
+    if (/\.izgara\s*\{/m.test(c)) return 'CSS';
+    if (/^git\s+|mkdir\s+proje-ornek/m.test(c)) return 'Git / Terminal';
     if (/ipconfig|Get-MpComputerStatus/.test(c)) return 'Windows / Komut';
     if (/lscpu|free -h|lsblk|mkdir ornek|aws configure/.test(c)) return 'Terminal';
     if (/^Ctrl\+/m.test(c) || /^F5\s+/m.test(c)) return 'Kısayollar';
@@ -360,7 +363,8 @@
 
   function getUnitPreview(u) {
     const firstP = u.blocks.find(b => b.t === 'p' && b.x && b.x.length > 30);
-    return firstP ? firstP.x : (u.kazanim[0] || '');
+    const raw = firstP ? firstP.x : (u.kazanim[0] || '');
+    return raw.replace(/\*\*(.+?)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1');
   }
 
   function getPathById(id) {
@@ -392,18 +396,18 @@
         <div>
           <span class="hero-kicker">Ücretsiz &amp; Etkileşimli Rehber</span>
           <h1>Bilişim Eğitimi</h1>
-          <p class="hero-sub">Donanımdan Python'a, SQL'den yapay zekâya kadar 21 üniteyi kendi hızında öğren. Kopyalanabilir komutlar, kişisel notlar, flashcard sözlük ve 40 soruluk test bir arada.</p>
+          <p class="hero-sub">Donanımdan Python'a, SQL'den Docker, API ve siber güvenliğe kadar ${total} detaylı üniteyi kendi hızında öğren. Canlı simülasyonlar, kopyalanabilir kodlar ve ${D.quiz.length} soruluk test bir arada.</p>
           <div class="hero-stats">
             <span class="stat-pill"><strong>${total}</strong> Ünite</span>
+            <span class="stat-pill"><strong>${window.SIMS ? window.SIMS.list.length : 0}</strong> Simülasyon</span>
             <span class="stat-pill"><strong>${D.quiz.length}</strong> Test Sorusu</span>
             <span class="stat-pill"><strong>${D.glossary.length}</strong> Sözlük Terimi</span>
             <span class="stat-pill"><strong>${D.front.length + D.apps.length}</strong> Ek Kaynak</span>
           </div>
           <div class="actions">
             ${lastU ? `<a class="btn primary" href="#unite-${lastU.no}">Devam et: Ünite ${lastU.no} →</a>` : `<a class="btn primary" href="#unite-1">1. Üniteden başla →</a>`}
+            <a class="btn accent" href="#simulasyon">🧪 Simülasyonları Dene</a>
             <a class="btn" href="#test">Teste başla</a>
-            <a class="btn" href="#sozluk">Sözlük</a>
-            <a class="btn" href="#simulasyon">Simülasyonlar</a>
           </div>
         </div>
         <div class="ring-box" aria-label="Genel ilerleme">
@@ -590,6 +594,7 @@
 
     const noteVal = ST.notes[u.no] || '';
     const unitUrl = `${location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href.split('#')[0]}#unite-${u.no}`;
+    const linkedSim = window.SIMS ? window.SIMS.findByUnit(u.no) : null;
 
     app.innerHTML = `
       <p style="margin-bottom:12px"><a class="back" href="#home">← Ünitelere dön</a></p>
@@ -622,6 +627,11 @@
             <div class="boxt">🎯 Bu ünitenin kazanımları</div>
             <ul class="check">${u.kazanim.map(k => `<li>${fmt(k)}</li>`).join('')}</ul>
           </section>
+
+          ${linkedSim ? `<div class="sim-cta-box">
+            <div><strong>${linkedSim.icon} Uygulamalı Laboratuvar: ${esc(linkedSim.title)}</strong><span>${esc(linkedSim.sub)}</span></div>
+            <a class="btn primary sm" href="#simulasyon-${linkedSim.id}">Simülasyonu Aç →</a>
+          </div>` : ''}
 
           <section class="box pink" id="sec-videolar">
             <div class="boxt">🎬 Videolar ve kaynaklar</div>
@@ -1161,9 +1171,15 @@
     ).slice(0, 6);
 
     const gHits = D.glossary.filter(g => trLower(`${g.term} ${g.mean}`).includes(q)).slice(0, 6);
+    const sHits = window.SIMS ? window.SIMS.list.filter(s => trLower(`${s.title} ${s.sub} ${s.tag}`).includes(q)) : [];
     const aHits = [...D.front, ...D.apps].filter(a => trLower(`${a.title} ${a.sub || ''}`).includes(q)).slice(0, 5);
 
     let html = '';
+    if (sHits.length) {
+      html += '<div class="sr-group">Simülasyonlar</div>' + sHits.map(s =>
+        `<a class="sr-item" href="#simulasyon-${s.id}"><strong>${s.icon} ${highlightText(s.title, query)}</strong><span>${esc(s.sub)}</span></a>`
+      ).join('');
+    }
     if (uHits.length) {
       html += '<div class="sr-group">Üniteler</div>' + uHits.map(u =>
         `<a class="sr-item" href="#unite-${u.no}"><strong>Ünite ${u.no}: ${highlightText(u.title, query)}</strong><span>${esc(u.cat)} · ${esc(u.level)} · ${esc(u.dur)}</span></a>`
@@ -1252,14 +1268,21 @@
   });
 
   /* ---------- Yönlendirme ---------- */
+  function viewSimulation(id) {
+    setNav('simulasyon');
+    if (window.SIMS) window.SIMS.render(app, id);
+  }
+
   function route() {
+    if (window.SIMS && typeof window.SIMS.cleanup === 'function') window.SIMS.cleanup();
     const h = decodeURIComponent(location.hash.replace(/^#/, '')) || 'home';
     currentRoute = h;
     let m;
     if (h === 'home') viewHome();
+    else if (h === 'simulasyon') viewSimulation(null);
+    else if ((m = h.match(/^simulasyon-([a-z]+)$/))) viewSimulation(m[1]);
     else if ((m = h.match(/^unite-(\d+)$/))) viewUnit(+m[1]);
     else if (h === 'test') viewTest();
-    else if (h === 'simulasyon') { setNav('simulasyon'); renderSimulations(app); }
     else if (h === 'sozluk') viewGlossary();
     else if (h === 'ekler') viewApps();
     else if ((m = h.match(/^ekler-([fa]\d\d)$/))) viewApp(m[1]);
