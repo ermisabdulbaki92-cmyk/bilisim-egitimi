@@ -1514,3 +1514,35 @@ td.empty { height: 32px; }
   pre.code { background: #f4f4f4 !important; color: #111 !important; border: 1px solid #ccc; }
   details.qa { break-inside: avoid; }
 }
+
+/* ================= SİMÜLASYONLAR ================= */
+.sim-head { margin-bottom: 4px; }
+.sim-card { margin: 16px 0; }
+.sim-card h2 { margin: 0 0 4px; font-size: 18px; color: var(--brand); }
+.sim-seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.sim-seg .btn { min-width: 72px; }
+.sim-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 6px; }
+.sim-row .sim-count { margin-left: auto; font-size: 14px; color: var(--muted); }
+.sim-msg { font-weight: 600; margin: 12px 0 0; min-height: 1.6em; }
+.sim-note { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
+.sim-out { font-weight: 600; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.sim-out.on { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok); }
+.sim-card tr.cur td { background: var(--cream-bg); font-weight: 700; }
+.sim-states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.sim-state { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--brand-soft); min-width: 0; }
+.sim-state .muted { font-size: 13px; }
+.sim-state strong { font-family: var(--mono); font-size: 15px; overflow-wrap: anywhere; }
+.sim-steps { list-style: none; padding: 0; margin: 0; }
+.sim-steps li { padding: 8px 10px; margin: 6px 0; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--muted); }
+.sim-steps li.done { color: var(--ok); }
+.sim-steps li.done::before { content: "✓ "; font-weight: 800; }
+.sim-steps li.next { color: var(--fg); border-color: var(--brand); background: var(--brand-soft); }
+.sim-pk { font-family: var(--mono); font-weight: 700; color: var(--brand); }
+.sim-dir { font-size: 13px; }
+.sim-steps p { margin: 4px 0 0; }
+.sim-bars { display: flex; align-items: flex-end; gap: 6px; height: 190px; padding: 12px 8px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.sim-bar { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; }
+.sim-bar-v { width: 100%; max-width: 44px; min-height: 4px; border-radius: 8px 8px 0 0; background: var(--brand); }
+.sim-bar.sorted .sim-bar-v { background: var(--ok); }
+.sim-bar.hi .sim-bar-v { background: var(--accent); }
+.sim-bar-n { font-weight: 700; font-size: 14px; }

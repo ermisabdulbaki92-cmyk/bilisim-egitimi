@@ -403,6 +403,7 @@
             ${lastU ? `<a class="btn primary" href="#unite-${lastU.no}">Devam et: Ünite ${lastU.no} →</a>` : `<a class="btn primary" href="#unite-1">1. Üniteden başla →</a>`}
             <a class="btn" href="#test">Teste başla</a>
             <a class="btn" href="#sozluk">Sözlük</a>
+            <a class="btn" href="#simulasyon">Simülasyonlar</a>
           </div>
         </div>
         <div class="ring-box" aria-label="Genel ilerleme">
@@ -1258,6 +1259,7 @@
     if (h === 'home') viewHome();
     else if ((m = h.match(/^unite-(\d+)$/))) viewUnit(+m[1]);
     else if (h === 'test') viewTest();
+    else if (h === 'simulasyon') { setNav('simulasyon'); renderSimulations(app); }
     else if (h === 'sozluk') viewGlossary();
     else if (h === 'ekler') viewApps();
     else if ((m = h.match(/^ekler-([fa]\d\d)$/))) viewApp(m[1]);
